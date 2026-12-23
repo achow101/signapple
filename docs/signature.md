@@ -168,9 +168,9 @@ struct CodeDirectory {
     uint32_t teamIDOffset; // Offset from the beginning of CodeDirectory of the team ID string
     uint32_t spare3; // Unused (must be zero)
     uint64_t codeLimit64; // codeLimit, but 64 bits (unsupported by signapple)
-    uint64_t execSegBase; // Offset of the executable segment (unsupported by signapple)
-    uint64_t execSegLimit; // Limit of the executable segment (unsupported by signapple)
-    uint64_t execSegFlags; // Exec segment flags (unsupported by signapple)
+    uint64_t execSegBase; // Offset of the executable segment
+    uint64_t execSegLimit; // Limit of the executable segment
+    uint64_t execSegFlags; // Exec segment flags (signapple only sets the main binary flag)
     uint32_t runtime; // Runtime version (unsupported by signapple)
     uint32_t preEncryptOffset; // Offset of pre-encrypt hash slots (unsupported by signapple)
 

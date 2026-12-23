@@ -34,6 +34,7 @@ from elfesteem.macho import (
     LC_CODE_SIGNATURE,
     linkedit_data_command,
     MACHO,
+    MH_EXECUTE,
     segment_command,
 )
 from elfesteem.strpatchwork import StrPatchwork
@@ -421,6 +422,18 @@ class SingleBinaryCodeSigner(object):
 
         self.sig.code_dir_blob.ident = self.ident.encode()
         self.sig.code_dir_blob.team_id = self.team_id.encode()
+
+        # The executable segment is the __TEXT segment
+        for cmd in self.macho.load.lhlist:
+            if isinstance(cmd, segment_command) and cmd.segname == "__TEXT":
+                self.sig.code_dir_blob.exec_seg_base = cmd.fileoff
+                self.sig.code_dir_blob.exec_seg_limit = cmd.filesize
+                break
+        # Main binary flag must be set for executables only
+        if self.macho.Mhdr.filetype == MH_EXECUTE:
+            self.sig.code_dir_blob.exec_seg_flags |= (
+                CodeDirectoryBlob.ExecSegFlags.MAIN_BINARY
+            )
 
         # Set things for hardened runtime
         if self.hardened_runtime:
