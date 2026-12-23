@@ -118,6 +118,9 @@ class CodeDirectoryBlob(Blob):
     class Flags(IntEnum):
         HARDENED_RUNTIME = 0x10000
 
+    class ExecSegFlags(IntEnum):
+        MAIN_BINARY = 0x1
+
     def __init__(self):
         super().__init__(0xFADE0C02)
 
